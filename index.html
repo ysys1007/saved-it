@@ -48,7 +48,7 @@ li i{flex:none;width:12px;height:12px;border-radius:50%}li div{flex:1}li small{c
  <button class="line" id="again">위치 다시 찾기</button>
  </div>
 </section>
-<p class="s">위치는 이 페이지에 저장하지 않아요. 좌표와 동네 이름은 서비스 주소에만 붙여서 넘기기 때문에, 그 주소를 다른 사람에게 보내면 내 위치도 함께 전달돼요. 지도 © OpenStreetMap 기여자 © CARTO</p>
+<p class="s">위치는 이 페이지에 저장하지 않아요. 좌표와 동네 이름은 서비스 주소에만 붙여서 넘기기 때문에, 그 주소를 다른 사람에게 보내면 내 위치도 함께 전달돼요. 지도 © OpenStreetMap 기여자</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -63,7 +63,7 @@ let map,layer,addr='',cur=null;
 function base(){
   if(!window.L){$('map').textContent='지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return false}
   if(!map){map=L.map('map',{zoomControl:true,attributionControl:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
     layer=L.layerGroup().addTo(map);}
   layer.clearLayers();return true;
 }
