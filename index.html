@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>저장했잖아 위치 확인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17121c);--ink:light-dark(#1c1420,#faf4fb);--soft:light-dark(#6a5f70,#b9acc0);--pink:#f0285f;--pale:light-dark(#ffe3ea,#4a1a2b)}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:480px;min-height:100%;margin:auto;padding:48px 22px 32px;display:flex;flex-direction:column;gap:18px}
+.pin{width:84px;height:84px;border-radius:24px;background:var(--pale);display:grid;place-items:center}
+h1{margin:0;font-size:30px;line-height:1.25;font-weight:800}p{margin:0}.s{color:var(--soft);font-size:15px}
+button,a.btn{display:block;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--pink);color:#fff;font:700 18px Pretendard,sans-serif;cursor:pointer;text-align:center;text-decoration:none;line-height:58px}
+a.line{background:light-dark(#f4eff6,#241c2b);color:var(--ink);font-weight:600}
+#msg{min-height:26px;font-weight:600}
+:focus-visible{outline:3px solid #5b3df0;outline-offset:2px}
+</style></head><body><main>
+<div class="pin"><svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M20 37c-9-12-13-17-13-23a13 13 0 0 1 26 0c0 6-4 11-13 23z" fill="#e5243b"/><circle cx="20" cy="14" r="5" fill="#fff"/></svg></div>
+<h1>지금 있는 곳 근처에 저장해 둔 곳을 찾아볼까요?</h1>
+<p>아래 버튼을 누르고 위치를 허용하면, 저장했잖아가 내 위치를 기준으로 근처 지도를 열어요.</p>
+<button id="go">내 위치로 근처 찾기</button>
+<p id="msg" role="status"></p>
+<a class="btn line" id="skip" href="">위치 없이 서비스 열기</a>
+<p class="s">위치는 이 페이지에 저장하지 않아요. 좌표를 서비스 주소에만 붙여서 넘기기 때문에, 그 주소를 다른 사람에게 보내면 내 위치도 함께 전달돼요.</p>
+</main>
+<script>
+{
+const ART='https://claude.ai/artifact/FAfVSLUaiZCyzQXW3NQKut';
+const go=document.getElementById('go'),msg=document.getElementById('msg');
+document.getElementById('skip').href=ART;
+go.onclick=()=>{
+  if(!navigator.geolocation){msg.textContent='이 브라우저는 위치를 지원하지 않아요.';return}
+  go.disabled=true;msg.textContent='위치를 확인하고 있어요.';
+  navigator.geolocation.getCurrentPosition(p=>{
+    const la=Math.round(p.coords.latitude*1e6),ln=Math.round(p.coords.longitude*1e6);
+    msg.textContent='저장했잖아를 여는 중이에요.';
+    location.href=ART+'#at-'+la+'-'+ln;
+  },e=>{
+    go.disabled=false;
+    msg.textContent=e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용한 뒤 다시 눌러 주세요.':'위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  },{enableHighAccuracy:true,timeout:10000});
+};
+}
+</script></body></html>
