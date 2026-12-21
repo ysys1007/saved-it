@@ -74,10 +74,8 @@ const b32=u=>{const A='abcdefghijklmnopqrstuvwxyz234567';let o='',v=0,n=0;for(co
 const tile=(z,x,y)=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=`https://tile.openstreetmap.org/${z}/${x}/${y}.png`});
 async function snap(la,ln){const z=15,W=360,H=300,[gx,gy]=mp(la,ln,z),x0=gx-W/2,y0=gy-H/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const jobs=[];for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++)jobs.push(tile(z,tx,ty).then(i=>g.drawImage(i,tx*256-x0,ty*256-y0)));
-  await Promise.all(jobs);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.62));if(!blob)throw 0;return '-m'+z+b32(new Uint8Array(await blob.arrayBuffer()));}
-$('open').addEventListener('click',async e=>{if(!cur||$('open').textContent!=='이 위치로 저장했잖아 근처 보기')return;e.preventDefault();const base=$('open').href;$('open').textContent='지도를 담는 중이에요';
-  let extra='';try{extra=await Promise.race([snap(cur[0],cur[1]),new Promise((_,no)=>setTimeout(no,6000))])}catch(err){extra=''}
-  location.href=base+extra;});
+  await Promise.all(jobs);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.45));if(!blob)throw 0;return '-m'+z+b32(new Uint8Array(await blob.arrayBuffer()));}
+
 function lookup(la,ln){
   addr='';$('addr').textContent='주소를 찾고 있어요';
   fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=ko&lat='+la+'&lon='+ln)
